@@ -31,8 +31,7 @@ Ce lab réseau a pour objectif de simuler une infrastructure réseau d'entrepris
 ## Architecture réseau
 
 ```
-<img width="1338" height="836" alt="image" src="https://github.com/user-attachments/assets/4322fa44-b43a-41ae-a185-cc135ca9c29a" />
-  
+
 ```
 
 
