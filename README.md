@@ -31,7 +31,7 @@ Ce lab réseau a pour objectif de simuler une infrastructure réseau d'entrepris
 ## Architecture réseau
 
 ```
-Archi_Sec_RX.jpg
+[Archi_Sec_RX.jpg](https://github.com/AbdoukaderBagayan/Network_Security_Lab_2/blob/826128ed76bf179e87d602be94e5b0e00661dc47/Archi_Sec_RX.jpg)
 ```
 
 
