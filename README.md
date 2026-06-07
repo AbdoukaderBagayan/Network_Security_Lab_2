@@ -31,7 +31,7 @@ Ce lab réseau a pour objectif de simuler une infrastructure réseau d'entrepris
 ## Architecture réseau
 
 ```
-
+Archi_Sec_RX.jpg
 ```
 
 
