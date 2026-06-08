@@ -103,11 +103,11 @@ VLAN Name                             Status    Ports
 20   IT                               active    Et2/0
 ```
 
-####Configuration port Trunk ASW1 vers Fortigate
+#### Configuration port Trunk ASW1 vers Fortigate
 ```bash
 
-IOU7(config)#interface e0/0
-IOU7(config-if)#switchport trunk ?
+ASW1(config)#interface e0/0
+ASW1(config-if)#switchport trunk ?
   allowed        Set allowed VLAN characteristics when interface is in trunking
                  mode
   encapsulation  Set trunking encapsulation when interface is in trunking mode
@@ -116,29 +116,28 @@ IOU7(config-if)#switchport trunk ?
   pruning        Set pruning VLAN characteristics when interface is in trunking
                  mode
 
-IOU7(config-if)#switchport trunk encapsulation dot1q
-IOU7(config-if)#switchport mode trunk
+ASW1(config-if)#switchport trunk encapsulation dot1q
+ASW1(config-if)#switchport mode trunk
 *Jun  8 00:16:13.202: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/0, changed state to down
 ```
 
-### Interface vers FortiGate (Gi0/0)
-
+#### Vérification du port Trunk ASW1 vers Fortigate
 ```bash
-! Liaison AWS1 vers FortiGate Port2
-ASW1(config)# interface GigabitEthernet0/0
-ASW1(config-if)# switchport mode trunk encapsulation dot1q
-```
-### SVIs (Routage inter-VLAN)
+ASW1#show interfaces trunk
 
-```bash
-ASW1(config)# interface Vlan10
-ASW1(config-if)# ip address 10.10.0.1 255.255.255.0
-ASW1(config-if)# no shutdown
+Port        Mode             Encapsulation  Status        Native vlan
+Et0/0       on               802.1q         trunking      1
 
-ASW1(config)# interface Vlan20
-ASW1(config-if)# ip address 10.20.0.1 255.255.255.0
-ASW1(config-if)# no shutdown
+Port        Vlans allowed on trunk
+Et0/0       1-4094
+
+Port        Vlans allowed and active in management domain
+Et0/0       1,10,20
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Et0/0       1,10,20
 ```
+
 
 ### Route internet vers FortiGate
 
