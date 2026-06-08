@@ -138,6 +138,72 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Et0/0       1,10,20
 ```
 
+### Configuration des endpoints (PC)
+
+```bash
+
+PC1> show
+
+NAME   IP/MASK              GATEWAY           MAC                LPORT  RHOST:PORT
+PC1    0.0.0.0/0            0.0.0.0           00:50:79:66:68:00  20006  127.0.0.1:20007
+       fe80::250:79ff:fe66:6800/64
+
+PC1> ip 10.10.0.2 255.255.255.0 10.10.0.1
+Checking for duplicate address...
+PC1 : 10.10.0.2 255.255.255.0 gateway 10.10.0.1
+
+PC1> ip 10.10.0.2 255.255.255.0 10.10.0.1
+Checking for duplicate address...
+PC1 : 10.10.0.2 255.255.255.0 gateway 10.10.0.1
+
+PC1> ping 10.10.0.1
+
+84 bytes from 10.10.0.1 icmp_seq=1 ttl=255 time=1.656 ms
+84 bytes from 10.10.0.1 icmp_seq=2 ttl=255 time=2.006 ms
+84 bytes from 10.10.0.1 icmp_seq=3 ttl=255 time=1.803 ms
+84 bytes from 10.10.0.1 icmp_seq=4 ttl=255 time=2.021 ms
+84 bytes from 10.10.0.1 icmp_seq=5 ttl=255 time=1.700 ms
+
+
+PC2> ip 10.20.0.2 255.255.255.0 10.20.0.1
+Checking for duplicate address...
+PC2 : 10.20.0.2 255.255.255.0 gateway 10.20.0.1
+
+PC2> ping 10.20.0.1
+
+84 bytes from 10.20.0.1 icmp_seq=1 ttl=255 time=2.638 ms
+84 bytes from 10.20.0.1 icmp_seq=2 ttl=255 time=1.626 ms
+84 bytes from 10.20.0.1 icmp_seq=3 ttl=255 time=2.089 ms
+84 bytes from 10.20.0.1 icmp_seq=4 ttl=255 time=1.502 ms
+84 bytes from 10.20.0.1 icmp_seq=5 ttl=255 time=1.818 ms
+
+
+PC3-(10)> ip 10.10.0.3 255.255.255.0 10.10.0.1
+Checking for duplicate address...
+PC3-(10) : 10.10.0.3 255.255.255.0 gateway 10.10.0.1
+
+PC3-(10)> ping 10.10.0.1
+
+84 bytes from 10.10.0.1 icmp_seq=1 ttl=255 time=5.488 ms
+84 bytes from 10.10.0.1 icmp_seq=2 ttl=255 time=1.820 ms
+84 bytes from 10.10.0.1 icmp_seq=3 ttl=255 time=2.759 ms
+84 bytes from 10.10.0.1 icmp_seq=4 ttl=255 time=2.755 ms
+84 bytes from 10.10.0.1 icmp_seq=5 ttl=255 time=2.184 ms
+
+
+PC4(Native)> ip 192.168.245.2 255.255.255.0 192.168.245.1
+Checking for duplicate address...
+PC4(Native) : 192.168.245.2 255.255.255.0 gateway 192.168.245.1
+
+PC4(Native)> ping 192.168.245.1
+
+84 bytes from 192.168.245.1 icmp_seq=1 ttl=255 time=1.303 ms
+84 bytes from 192.168.245.1 icmp_seq=2 ttl=255 time=1.752 ms
+84 bytes from 192.168.245.1 icmp_seq=3 ttl=255 time=1.216 ms
+84 bytes from 192.168.245.1 icmp_seq=4 ttl=255 time=2.587 ms
+84 bytes from 192.168.245.1 icmp_seq=5 ttl=255 time=1.104 ms
+
+```
 
 ### Route internet vers FortiGate
 
