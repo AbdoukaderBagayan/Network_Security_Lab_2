@@ -66,41 +66,59 @@ Ce lab réseau a pour objectif de simuler une infrastructure réseau d'entrepris
 ### Création des VLANs
 
 ```bash
-ASW1# configure terminal
-ASW1(config)# vlan 10
-ASW1(config-vlan)# name RH
-ASW1(config-vlan)# exit
-
-ASW1(config)# vlan 20
-ASW1(config-vlan)# name IT
-ASW1(config-vlan)# exit
+ASW1(config)#vlan 10
+ASW1(config-vlan)#name RH
+ASW1(config-vlan)#vlan 20
+ASW1(config-vlan)#name IT
+ASW1(config-vlan)#exit
 ```
 
-### Interfaces Access (vers les PCs)
-
+#### Affectation des ports aux VLAN respectifs 
 ```bash
-! PC1 – VLAN 10
-ASW1(config)# interface GigabitEthernet1/0
-ASW1(config-if)# switchport mode access
-ASW1(config-if)# switchport access vlan 10
-ASW1(config-if)# no shutdown
+ASW1(config)#interface e1/1
+ASW1(config-if)#switchport mode access
+ASW1(config-if)#switchport access vlan 10
+ASW1(config-if)#exit
+ASW1(config)#interface e1/0
+ASW1(config-if)#switchport mode access
+ASW1(config-if)#switchport access vlan 10
+ASW1(config-if)#exit
+ASW1(config)#interface e2/0
+ASW1(config-if)#switchport mode access
+ASW1(config-if)#switchport access vlan 20
+ASW1(config-if)#
+ASW1(config)#end
+```
+####Vérification des VLAN et ports d'affectations
+```bash
+ASW1#show vlan brief
 
-! PC2 – VLAN 20
-ASW1(config)# interface GigabitEthernet2/0
-ASW1(config-if)# switchport mode access
-ASW1(config-if)# switchport access vlan 20
-ASW1(config-if)# no shutdown
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Et0/0, Et0/1, Et0/2, Et0/3
+                                                Et1/2, Et1/3, Et2/1, Et2/2
+                                                Et2/3, Et3/0, Et3/1, Et3/2
+                                                Et3/3
+10   RH                               active    Et1/0, Et1/1
+20   IT                               active    Et2/0
+```
 
-! PC3 – VLAN 10
-ASW1(config)# interface GigabitEthernet1/1
-ASW1(config-if)# switchport mode access
-ASW1(config-if)# switchport access vlan 10
-ASW1(config-if)# no shutdown
+####Configuration port Trunk ASW1 vers Fortigate
+```bash
 
-! PC4 – Native (VLAN 1)
-ASW1(config)# interface GigabitEthernet0/1
-ASW1(config-if)# switchport mode access
-ASW1(config-if)# no shutdown
+IOU7(config)#interface e0/0
+IOU7(config-if)#switchport trunk ?
+  allowed        Set allowed VLAN characteristics when interface is in trunking
+                 mode
+  encapsulation  Set trunking encapsulation when interface is in trunking mode
+  native         Set trunking native characteristics when interface is in
+                 trunking mode
+  pruning        Set pruning VLAN characteristics when interface is in trunking
+                 mode
+
+IOU7(config-if)#switchport trunk encapsulation dot1q
+IOU7(config-if)#switchport mode trunk
+*Jun  8 00:16:13.202: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/0, changed state to down
 ```
 
 ### Interface vers FortiGate (Gi0/0)
