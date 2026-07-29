@@ -30,9 +30,7 @@ Ce lab réseau a pour objectif de simuler une infrastructure réseau d'entrepris
 
 ## Architecture réseau
 
-```
 ![image alt](https://github.com/AbdoukaderBagayan/Network_Security_Lab_2/blob/2ade49a75367397d87ea44e4c335a0ca587b250c/Archi_Sec_RX.jpg)
-```
 
 
 ## 📊 Adressage IP & VLANs
