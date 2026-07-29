@@ -354,7 +354,7 @@ Ingénieur Système, Réseaux & Cybersécurité | Île-de-France
 Master Cybersécurité & Cloud – IPSSI Paris (2024)  
 Certifications : AZ-900 · SC-900 · CCNA · NSE 1-3 · CEH v13 (en cours)
 
-LinkedIn: https://www.linkedin.com/in/abdoul-kader-bagayan-network-cybersecurity/
+LinkedIn: [https://www.linkedin.com/in/abdoul-kader-bagayan-network-cybersecurity/](https://www.linkedin.com/in/abdoulkader-bagayan/)
 
 
 ---
